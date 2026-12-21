@@ -149,7 +149,7 @@ class Scene(EventProducer):
 
         elif isinstance(source, Drawing2D):
             # A new 2D drawing entered the scene
-            self._renderer.AddActor2D(source.get_handler())
+            self._renderer.AddViewProp(source.get_handler())
 
         elif isinstance(source, GridDrawing):
             # A grid was added to the scene
@@ -168,7 +168,7 @@ class Scene(EventProducer):
 
         elif isinstance(source, Drawing2D):
             # A 2D drawing object exit the scene
-            self._renderer.RemoveActor2D(source.get_handler())
+            self._renderer.RemoveViewProp(source.get_handler())
 
         elif isinstance(source, GridDrawing):
             # A grid was removed from the scene
