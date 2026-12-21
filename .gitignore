@@ -152,3 +152,8 @@ _numfuncs
 # Ignore dynamic compiled libraries under test & examples directories
 test/*.so
 examples/.so
+
+# Ignore copied system headers and locally compiled shared libraries
+# (populated by update_libraries.sh)
+/include/
+/lib/
