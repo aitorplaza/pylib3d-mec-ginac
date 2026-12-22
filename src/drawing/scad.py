@@ -4,6 +4,7 @@ Description: This file defines the function scad_to_stl function.
 '''
 
 import warnings
+from shutil import which
 # filepath & os utilities
 from os import devnull
 from os.path import dirname, join, exists, normpath
@@ -77,13 +78,21 @@ class ScadToStlManager(EventProducer):
             return str(x)
         var_options = reduce(add, zip(repeat('-D'), map('='.join, zip(kwargs.keys(), map(parse_value, kwargs.values() )))), ())
 
+        # Add the stl to the loading list (removed by _on_event when loading finishes or fails)
+        self._loading_stls.append(stl_filename)
+
         # Spawn subprocess to call openscad command line
         program = runtime_config.OPENSCADCMD
+        if which(program) is None:
+            warnings.warn(
+                f'"{stl_filename}" 3d model couldnt be generated: '
+                f'executable "{program}" not found in PATH. Install OpenSCAD to enable .scad -> .stl conversion.'
+            )
+            self.fire_event('stl_model_loading_failed', stl_filename)
+            return stl_filename
+
         options = ['-o', stl_filename, scad_filename]
         args = list(chain([program], var_options, options))
-
-        # Add the stl to the loading list
-        self._loading_stls.append(stl_filename)
 
         manager = self
         class Worker(Thread):
@@ -97,7 +106,7 @@ class ScadToStlManager(EventProducer):
                     try:
                         result = subprocess.run(args, check=True, stderr=stderr, stdout=stdout)
                         manager.fire_event('stl_model_loaded', stl_filename)
-                    except CalledProcessError as e:
+                    except (CalledProcessError, FileNotFoundError) as e:
                         warnings.warn(f'"{stl_filename}" 3d model couldnt be generated: {str(e)}')
                         manager.fire_event('stl_model_loading_failed', stl_filename)
 
