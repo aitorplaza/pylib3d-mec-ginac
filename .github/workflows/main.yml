@@ -31,7 +31,8 @@ jobs:
             libcln-dev \
             libgsl-dev \
             libblas-dev \
-            liblapack-dev
+            liblapack-dev \
+            libgl1-mesa-dev
 
       - name: Build and install lib_3d_mec_ginac
         run: |
