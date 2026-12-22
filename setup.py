@@ -213,6 +213,12 @@ if INSTALL_GUI:
     print('GUI modules enabled [INSTALL_GUI=yes]')
     DEPENDENCIES.append('vtk>=9.0.0')
 
+# Optional extras
+EXTRAS_REQUIRE = {
+    'test': ['pytest'],
+    'gui': ['vtk>=9.0.0', 'PyQt5', 'QScintilla']
+}
+
 # Extra dependency links
 DEPENDENCY_LINKS = []
 
@@ -365,6 +371,7 @@ if __name__ == '__main__':
 
             python_requires=PYTHON_VERSION,
             install_requires=DEPENDENCIES,
+            extras_require=EXTRAS_REQUIRE,
             dependency_links=DEPENDENCY_LINKS,
             packages=PACKAGES,
             package_dir={ROOT_PACKAGE: ROOT_PACKAGE_DIR},

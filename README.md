@@ -11,15 +11,19 @@ pylib3d_mec_ginac brings all the features of this library to a high level interp
 
 ## Installation
 
-You will need al least python==3.7 and ubuntu OS ( 64-bit ). For the time being, only
-ubuntu 18.04 system was tested succesfully. Later versions of ubuntu and python may also work.
+Tested on **Ubuntu 22.04 / 24.04 (64-bit)** with **Python 3.11+**, **NumPy 2.x**, **Cython 3.1+** and **VTK 9.5+** (earlier versions down to Python 3.7 may still work).
 
+### System dependencies
 
-You can use [this script](install.sh) to install this library and its dependencies in your system, or just run the next code in your bash console:
+Install the C++ build toolchain and libraries required by `lib_3d_mec_ginac`:
 
 ```bash
-curl https://raw.githubusercontent.com/Vykstorm/pylib3d-mec-ginac/stable/install.sh | bash
+sudo apt-get update
+sudo apt-get install -y g++ cmake pkg-config \
+    libginac-dev libcln-dev libgsl-dev libblas-dev liblapack-dev libgl1-mesa-dev
 ```
+
+Compile and install `lib_3d_mec_ginac` using CMake, then copy its headers and shared libraries into `include/` and `lib/linux/x86_64/` (see `update_libraries.sh` in the workspace repo for an automated workflow).
 
 ### Debugging
 
@@ -29,16 +33,28 @@ python setup.py --debug install
 
 ### Compiling and Installing
 
-To compile and install the Python library with full GUI and 3D viewer support:
-
-```bash
-INSTALL_GUI=yes python setup.py install
-```
-
 To compile and install only the core symbolic engine without GUI dependencies:
 
 ```bash
-INSTALL_GUI=no python setup.py install
+INSTALL_GUI=no pip install --no-build-isolation .
+```
+
+To compile and install the Python library with full GUI and 3D viewer support:
+
+```bash
+INSTALL_GUI=yes pip install --no-build-isolation ".[gui]"
+```
+
+To install test dependencies:
+
+```bash
+pip install ".[test]"
+```
+
+### Running tests
+
+```bash
+pytest tests/
 ```
 
 ## Usage
