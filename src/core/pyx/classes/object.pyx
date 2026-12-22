@@ -157,8 +157,8 @@ class GeometricObject(ABC):
     @property
     def base(self):
         '''
-        Property that returns the base of the object. You can also use it as
-        a setter to perform a base change operation.
+        Read-only property that returns the base of the object.
+        To express a vector or tensor in another base, use ``obj.in_base(new_base)``.
         :rtype: Base
         '''
         return self.get_base()
@@ -166,7 +166,9 @@ class GeometricObject(ABC):
 
     @base.setter
     def base(self, x):
-        self.in_base(x)
+        raise AttributeError(
+            "Property 'base' is read-only. Use 'obj = obj.in_base(new_base)' instead."
+        )
 
 
 

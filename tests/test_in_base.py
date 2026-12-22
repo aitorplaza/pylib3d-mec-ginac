@@ -57,6 +57,20 @@ def test_vector_in_base():
     with pytest.raises(IndexError):
         v.in_base('non_existent_base')
 
+    # Verify 'base' property is read-only and guides users to in_base()
+    with pytest.raises(AttributeError, match='in_base'):
+        v.base = 'xyz'
+
+
+def test_new_base_rejects_coord_tuple():
+    '''
+    Test that passing the tuple returned by new_coord() directly to new_base()
+    raises a clear TypeError explaining how to unpack it.
+    '''
+    q = new_coord('q_tuple_test')
+    with pytest.raises(TypeError, match='new_coord'):
+        new_base('b_invalid_tuple', 'xyz', 0, 0, 1, q)
+
 
 def test_exported_symbols():
     '''

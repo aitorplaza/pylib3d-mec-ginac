@@ -735,6 +735,12 @@ cdef class _System:
 
         rotation_tupla = tuple(rotation_tupla)
         rotation_tupla = tuple(map(Expr, rotation_tupla))
+        if isinstance(rotation_angle, (tuple, list)):
+            raise TypeError(
+                'rotation_angle must be a scalar expression or symbol, not a '
+                f'{type(rotation_angle).__name__}. If it comes from new_coord(), '
+                'unpack it (q, dq, ddq = new_coord(...)) or pass the first element (q[0]).'
+            )
         rotation_angle = Expr(rotation_angle)
 
         # Finally create the base
